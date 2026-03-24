@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>{{ post.title }}</title></head>
+<body>
+    <h1>{{ post.title }}</h1>
+    <p>{{ post.created_at }}</p>
+    <hr>
+    <p>{{ post.content }}</p>
+    <hr>
+    <a href="{% url 'post_edit' post.pk %}">수정</a>
+    <a href="{% url 'post_delete' post.pk %}">삭제</a>
+    <a href="{% url 'post_list' %}">목록으로</a>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>블로그</title></head>
+<body>
+    <h1>블로그 글 목록</h1>
+    <a href="{% url 'post_new' %}">글 쓰기</a>
+    <hr>
+    {% for post in posts %}
+        <h2><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h2>
+        <p>{{ post.created_at }}</p>
+    {% empty %}
+        <p>글이 없어요. 첫 글을 써보세요!</p>
+    {% endfor %}
+</body>
+</html>
